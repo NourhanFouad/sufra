@@ -118,13 +118,13 @@ def footer(path, depth, lang="ar"):
     if lang == "en":
         blurb = "A fictional modern Egyptian kitchen in Maadi, Cairo. Bread from the stone oven, mezze made that morning, and a short list of grilled dishes."
         f_pages, f_visit, f_fine = "Pages", "Find us", "This site"
-        fine = "Portfolio demo. Dishes, prices and hours are examples."
+        fine = "Dishes, prices and hours are examples."
         rights = "© 2026 Sufra (demo)"
         note = "Demo details"
     else:
         blurb = "مطبخ مصري معاصر في المعادي. عيش من الفرن البلدي، مقبلات تتعمل كل صباح، وقائمة قصيرة من المشاوي."
         f_pages, f_visit, f_fine = "الصفحات", "الزيارة", "الموقع"
-        fine = "عرض بورتفوليو. الأطباق والأسعار والمواعيد أمثلة للتوضيح."
+        fine = "الأطباق والأسعار والمواعيد أمثلة للتوضيح."
         rights = "© ٢٠٢٦ سُفرة (عرض تجريبي)"
         note = "بيانات تجريبية"
     bar = ('<div class="mbar"><a class="btn btn-line" href="{r}menu/">Menu</a><a class="btn btn-solid" href="{r}reserve/">Book a table</a></div>'.format(r=r)
