@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import config as C
-from config import page, img, label
+from config import page, img
 from data_site import STORY, NUMBERS, CHEF, VALUES, GALLERY, HOURS, VISIT, RESERVE_STEPS, POLICY, FAQ, EN
 from data_menu import CATS
 
@@ -13,7 +13,7 @@ def about():
     body = f"""
 <section class="phead">
   <div class="wrap">
-    {label("عن المطبخ")}
+    
     <h1>مطبخ صغير،<br>بيشتغل على راحته.</h1>
     <p class="lede">سُفرة فتحت بـ ٣٢ كرسي وفرن طيني. القائمة قصيرة عن قصد، وبتتغيّر مع الموسم.</p>
   </div>
@@ -23,7 +23,7 @@ def about():
 </div>
 <section class="sec">
   <div class="wrap twocol">
-    <div class="tc-l">{label("الحكاية")}<h2>من مطبخ البيت لصالة في المعادي</h2></div>
+    <div class="tc-l"><h2>من مطبخ البيت لصالة في المعادي</h2></div>
     <div class="tc-r">{paras}</div>
   </div>
 </section>
@@ -32,7 +32,7 @@ def about():
   <div class="wrap chef">
     <figure class="chef-img">{img(CHEF['photo'], CHEF['alt'], "(max-width:800px) 100vw, 42vw", 1, 900)}<figcaption>من المطبخ: تجهيز طبق قبل ما يخرج للصالة</figcaption></figure>
     <div class="chef-copy">
-      {label(CHEF['role'])}
+      
       <h2>{CHEF['name']}</h2>
       {chef_p}
       <p class="fine">اسم الشيف جزء من المحتوى التوضيحي في هذا العرض.</p>
@@ -41,14 +41,14 @@ def about():
 </section>
 <section class="sec sec-alt">
   <div class="wrap">
-    <div class="sec-head">{label("طريقة الشغل")}<h2>أربع حاجات مش بنتنازل عنها</h2></div>
+    <div class="sec-head"><h2>أربع حاجات مش بنتنازل عنها</h2></div>
     <div class="vals">{vals}</div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
     <div class="sec-head between">
-      <div>{label("المكان")}<h2>الصالة والفرن</h2></div>
+      <div><h2>الصالة والفرن</h2></div>
       <a class="tlink" href="../gallery/">كل الصور</a>
     </div>
     <div class="gal2">
@@ -73,7 +73,7 @@ def visit():
     body = f"""
 <section class="phead">
   <div class="wrap">
-    {label("الزيارة")}
+    
     <h1>الوصول والمواعيد</h1>
     <p class="lede">المعادي، ٩ شارع ٩. مفتوح يوميًا من ١ ظهرًا، وآخر طلب ١١:٣٠ مساءً.</p>
   </div>
@@ -91,13 +91,13 @@ def visit():
 </section>
 <section class="sec sec-alt">
   <div class="wrap">
-    <div class="sec-head">{label("قبل ما تيجي")}<h2>الحجز والإلغاء</h2></div>
+    <div class="sec-head"><h2>الحجز والإلغاء</h2></div>
     <div class="pols">{pol}</div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap faqwrap">
-    <div class="sec-head">{label("أسئلة")}<h2>أسئلة بتتكرر</h2></div>
+    <div class="sec-head"><h2>أسئلة بتتكرر</h2></div>
     <div class="qalist">{faq}</div>
   </div>
 </section>
@@ -131,7 +131,7 @@ def reserve():
     body = f"""
 <section class="phead">
   <div class="wrap">
-    {label("حجز")}
+    
     <h1>احجز ترابيزة</h1>
     <p class="lede">اختار اليوم والوقت وعدد الأفراد. في النسخة الحقيقية بتوصل رسالة واتساب بتأكيد الحجز؛ هنا بتظهر معاينة على الشاشة ومش بيتبعت حاجة.</p>
   </div>
@@ -188,7 +188,7 @@ def gallery():
     body = f"""
 <section class="phead">
   <div class="wrap">
-    {label("الصور")}
+    
     <h1>المكان والأكل</h1>
     <p class="lede">صور من الصالة والتراس والفرن، وأطباق من القائمة. الصور توضيحية في هذا العرض.</p>
   </div>
@@ -213,7 +213,7 @@ def en_page():
     body = f"""
 <section class="phead">
   <div class="wrap">
-    {label("Portfolio demo · Cairo")}
+    
     <h1>Sufra</h1>
     <p class="lede">{EN['lede']}</p>
     <div class="hbtns"><a class="btn btn-solid" href="../reserve/">Book a table</a><a class="btn btn-line" href="../menu/">See the menu</a></div>
@@ -225,7 +225,7 @@ def en_page():
 </section>
 <section class="sec">
   <div class="wrap twocol">
-    <div class="tc-l">{label("About")}<h2>A small room, a short menu</h2></div>
+    <div class="tc-l"><h2>A small room, a short menu</h2></div>
     <div class="tc-r">{paras}</div>
   </div>
 </section>
@@ -246,7 +246,6 @@ def notfound():
     body = """
 <section class="phead nf">
   <div class="wrap">
-    <p class="label">٤٠٤</p>
     <h1>الصفحة مش موجودة</h1>
     <p class="lede">يمكن اللينك قديم أو فيه غلطة. جرّب من هنا:</p>
     <div class="hbtns"><a class="btn btn-solid" href="./">الرئيسية</a><a class="btn btn-line" href="menu/">المنيو</a></div>

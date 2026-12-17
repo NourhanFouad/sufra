@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import config as C
-from config import page, img, label
+from config import page, img
 from data_menu import CATS, SIGS
 from data_site import STORY, NUMBERS, GALLERY, HOURS, VISIT
 
@@ -62,7 +62,7 @@ def home():
 <section class="hero">
   <div class="wrap hgrid">
     <div class="hcopy">
-      {label("مطبخ مصري معاصر · المعادي")}
+      
       <h1>عيش من الفرن،<br>وسفرة بتتشارك.</h1>
       <p class="lede">مطبخ صغير في المعادي، ٣٢ كرسي وفرن طيني في آخر الصالة. مقبلات تتعمل كل صباح، مشاوي على الفحم، وقائمة قصيرة بتتغيّر مع الموسم.</p>
       <div class="hbtns">
@@ -87,7 +87,7 @@ def home():
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
-      {label("النهاردة في المطبخ")}
+      
       <h2>تلات أطباق بنفتخر بيها</h2>
       <p class="sub">كل واحد فيهم ليه حكاية، وكلهم بيتعملوا من الأول كل يوم.</p>
     </div>
@@ -98,7 +98,7 @@ def home():
 <section class="sec sec-menu">
   <div class="wrap mgrid">
     <div class="mintro">
-      {label("المنيو")}
+      
       <h2>قائمة قصيرة،<br>بأسعار مكتوبة.</h2>
       <p>خمس أقسام: مقبلات، من الفرن، أطباق رئيسية، حلويات، ومشروبات. مفيش رسوم مخفية ولا خدمة مضافة.</p>
       <a class="btn btn-line" href="menu/">المنيو كامل</a>
@@ -113,7 +113,7 @@ def home():
   <div class="wrap story">
     <div class="simg">{img("oven", "خبّاز بيطلّع عيش من فرن طيني", "(max-width:800px) 100vw, 46vw", 0, 900)}</div>
     <div class="scopy">
-      {label("عن المطبخ")}
+      
       <h2>الفرن جزء من المكان،<br>مش ديكور.</h2>
       <p>{STORY[0]}</p>
       <p>{STORY[1]}</p>
@@ -125,7 +125,7 @@ def home():
 <section class="sec sec-room">
   <div class="wrap">
     <div class="sec-head between">
-      <div>{label("الصالة")}<h2>إضاءة دافية، وموسيقى واطية</h2></div>
+      <div><h2>إضاءة دافية، وموسيقى واطية</h2></div>
       <a class="tlink" href="gallery/">كل الصور</a>
     </div>
     <div class="gal3">{gal}</div>
@@ -135,7 +135,7 @@ def home():
 <section class="sec sec-visit">
   <div class="wrap vgrid">
     <div>
-      {label("الزيارة")}
+      
       <h2>المعادي، شارع ٩</h2>
       <p class="sub">٧ دقايق مشي من المترو، ومكان للعربيات في الشارع الجانبي بعد ٨ بالليل.</p>
       <a class="btn btn-solid" href="visit/">الوصول والمواعيد</a>
@@ -179,7 +179,7 @@ def menu_index():
     body = f"""
 <section class="phead">
   <div class="wrap">
-    {label("القائمة")}
+    
     <h1>المنيو</h1>
     <p class="lede">خمس أقسام، أطباق بتتعمل كل يوم من الأول. الأسعار بالجنيه المصري، ومفيش خدمة مضافة.</p>
     <div class="chips">{nav}</div>
@@ -216,7 +216,7 @@ def sig_page(d):
   <div class="dhero">
     {img(d['photo'], d['alt'], "100vw", 2, 1200, lazy=False, cls="dimg")}
     <div class="dhero-in wrap">
-      {label(d['kicker'])}
+      
       <h1>{d['name']}</h1>
       <p class="dlede">{d['lede']}</p>
     </div>

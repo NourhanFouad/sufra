@@ -61,11 +61,6 @@ def head(title, desc, path, depth, og_img="assets/img/room-warm-1600.jpg", lang=
 """
 
 
-def strip(lang="ar"):
-    txt = ("Portfolio demo · a fictional restaurant · prices are examples"
-           if lang == "en" else
-           "عرض بورتفوليو · مطعم افتراضي · الأسعار والمواعيد أمثلة")
-    return f'<div class="strip" lang="{lang}">{txt}</div>\n'
 
 
 def topbar(path, depth, lang="ar"):
@@ -77,7 +72,7 @@ def topbar(path, depth, lang="ar"):
     return f"""<div class="topbar">
   <div class="wrap">
     <span class="tb-note">{hours}</span>
-    <span class="tb-right"><span class="tb-place">{place}</span><span class="lang"><span class="on">{on}</span>{other}</span></span>
+    <span class="tb-right"><span class="lang"><span class="on">{on}</span>{other}</span></span>
   </div>
 </div>
 """
@@ -155,7 +150,7 @@ def footer(path, depth, lang="ar"):
       <a href="{r}en/">English</a>
     </div>
   </div>
-  <div class="wrap fend"><span>{rights}</span><span>{"Built as a portfolio sample" if lang=="en" else "صُمم كنموذج بورتفوليو"}</span></div>
+  <div class="wrap fend"><span>{rights}</span></div>
 </footer>
 {bar}
 <script src="{r}assets/js/main.js" defer></script>
@@ -165,7 +160,7 @@ def footer(path, depth, lang="ar"):
 
 
 def page(path, title, desc, depth, body, trail=None, og_img="assets/img/room-warm-1600.jpg", lang="ar", base=False):
-    out = head(title, desc, path, depth, og_img, lang) + strip(lang) + topbar(path, depth, lang) + header(path, depth, lang)
+    out = head(title, desc, path, depth, og_img, lang) + topbar(path, depth, lang) + header(path, depth, lang)
     if base:
         out = out.replace("<head>", '<head><base href="%s/">' % BASE, 1)
     if trail:
@@ -220,9 +215,6 @@ def img(name, alt, sizes, depth, w=None, h=None, cls="", lazy=True, w2=None):
             f'width="{w}" height="{hh}" alt="{alt}"{extra}{c}>')
 
 
-def label(text):
-    """Small section label. No numbers, no gold rules."""
-    return f'<p class="label">{text}</p>'
 
 
 def verify(root=None):
