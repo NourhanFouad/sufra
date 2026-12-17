@@ -127,7 +127,7 @@ def reserve():
     times = ["13:00", "13:30", "14:00", "14:30", "15:00", "17:00", "17:30", "18:00", "18:30",
              "19:00", "19:30", "20:00", "20:30", "21:00", "21:30", "22:00", "22:30", "23:00"]
     tops = "".join(f'<option value="{t}">{ar_time(t)}</option>' for t in times)
-    parties = "".join(f'<option value="{n}">{n}</option>' for n in range(1, 9))
+    parties = "".join(f'<option value="{n}">{str(n).translate(AR_D)}</option>' for n in range(1, 9))
     body = f"""
 <section class="phead">
   <div class="wrap">

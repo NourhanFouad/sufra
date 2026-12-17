@@ -15,6 +15,7 @@
   if (!form) return;
   var $ = function (id) { return document.getElementById(id); };
   var err = $('ferr'), box = $('preview'), bubble = $('bubble');
+  var AR_D = { '0': '\u0660', '1': '\u0661', '2': '\u0662', '3': '\u0663', '4': '\u0664', '5': '\u0665', '6': '\u0666', '7': '\u0667', '8': '\u0668', '9': '\u0669' };
   var date = $('f-date');
 
   if (date) {
@@ -35,6 +36,7 @@
     var h12 = h % 12; if (h12 === 0) h12 = 12;
     return String(h12) + (mi === '00' ? '' : ':' + mi) + ' ' + s;
   }
+  function arNum(v) { return String(v).replace(/[0-9]/g, function (d) { return AR_D[d]; }); }
   function show(msg) { err.textContent = msg; err.hidden = false; box.hidden = true; }
   function clear() { err.hidden = true; err.textContent = ''; }
 
@@ -58,7 +60,7 @@
       'الاسم: ' + name,
       'اليوم: ' + fmtDate(dv),
       'الوقت: ' + fmtTime(tv),
-      'عدد الأفراد: ' + pv
+      'عدد الأفراد: ' + arNum(pv)
     ];
     if (occ) lines.push('المناسبة: ' + occ);
     if (notes) lines.push('ملاحظات: ' + notes);
